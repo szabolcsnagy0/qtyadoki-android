@@ -1,38 +1,44 @@
-![#QtyaDoki](./src/logo.svg)
+![QtyaDoki](./src/logo.svg)
 
-## Bevezetés
+**QtyaDoki** is an app that connects pet owners and veterinarians. It was inspired by EESZT, Hungary's national e-health system, and brings the same idea to animal care: health records, treatments and appointments in one place.
 
-A **QtyaDoki** egy olyan egyedülálló alkalmazás, amely megkönnyíti egyaránt az állatorvosok és az állattartók mindennapjait. Az alkalmazás létrejöttét az egészségügyben használatos EESZT (Elektronikus Egészségügyi Szolgáltatási Tér) applikáció inspirálta, amelyet az állatok világába szeretnénk átemelni.
+This repository contains the **Android app for pet owners**. The app's interface is in Hungarian.
 
-Az állatorvosok és az állattartók egyaránt megtalálják ebben az alkalmazásban a mindennapi feladataik egyszerűsítéséhez és hatékonyabbá tételéhez szükséges eszközöket.
+## Features
 
-A QtyaDoki lehetővé teszi az állatorvosok számára, hogy gyorsan és könnyedén rögzítsék az állatok adatait, különböző gyógyszeres kezeléseket, oltásokat rendeljenek az állatokhoz. Az alkalmazásban szereplő részletes egészségügyi profilok segítik az állatorvosokat a gyorsabb diagnózisban.
+- Register and log in
+- Manage your profile and pets, with photos from the camera or gallery
+- View each pet's treatments and vaccinations
+- Transfer a pet to another owner, who can accept or reject it
+- Book vet appointments from the available time slots
+- See appointment details, with the location on a map
 
-Az állattartók számára pedig a QtyaDoki lehetőséget nyújt az állataik egészségi állapotának nyomon követésére és gondozására. Az alkalmazás segít az oltások és gyógyszerek időzített beadásának emlékeztetésében. Ezenkívül a QtyaDoki lehetővé teszi az állattartók számára, hogy egyszerűen időpontot foglaljanak az általuk preferált állatorvosi rendelőbe.
+## Built with
 
-## Android
+- **Kotlin** and **Jetpack Compose** (Material 3)
+- **MVVM** architecture
+- **Retrofit** for the REST API, with token-based authentication
+- **Google Maps** for appointment locations
+- **Glide** for image loading
 
-Az alkalmazás elkészítéséhez **Jetpack Compose**-t használtam, követve az **MVVM** struktúra által szabott elvárásokat.
+## Screenshots
 
-Az alkalmazás indításakor a bejelentkezés oldalon találjuk magunkat, ahol lehetőségünk van bejelentkezni az adataink megadásával, valamint amennyiben nem rendelkezünk fiókkal, átléphetünk a regisztrációs oldalra, ahol létrehozhatunk egy új felhasználót. Érdekességként hozzáadtam egy farokcsóválás animációt az itt látható logókhoz.
+### Login and registration
 
-![](./src/img1.png) ![](./src/img2.png)
+The logo has a small tail-wagging animation.
 
+![Login screen](./src/img1.png) ![Registration screen](./src/img2.png)
 
-A sikeres bejelentkezést követően láthatóvá válik a Drawer menü, ahol lehetőségünk van navigálni a különböző oldalak között, valamint itt látható a bejelentkezett felhasználó profilképe, neve és email címe is.
+### Menu and profile
 
-![](./src/img3.png)
+![Navigation menu](./src/img3.png) ![Profile](./src/img4.png) ![Profile editing](./src/img5.png)
 
-A profil oldalon láthatjuk a felhasználó adatait, valamint a módosítást jelző ikonra kattintva lehetőségünk van módosítani is azok egy részét. A profilkép módosításakor két lehetőség közül választhatunk: tallózunk egy már meglévő képet a galériából, vagy készítünk egy új képet.
+### Pets
 
-![](./src/img4.png) ![](./src/img5.png)
+The list shows your pets, including transfers waiting to be accepted.
 
+![Pet list](./src/img6.png) ![Pet details](./src/img7.png)
 
-Az *Állataim* oldalon látható az állatokat tartalmazó lista. A lista egy *LazyColumn*, emellett görgethető, valamint frissíthető is. Azon állatok, amelyek átadását kezdeményeztünk, azonban még nem kerültek elfogadásra, *"Elfogadásra vár"* felirattal vannak ellátva. Ha egy másik felhasználó szeretne átadni nekünk állatot, akkor ezek is megjelennek a listában, valamint ezeknél láthatunk két gombot, amelyekkel elutasíthatjuk, vagy elfogadhatjuk az állatot. 
+### Appointments
 
-![](./src/img6.png) ![](./src/img7.png)
-
-
-Az időpontok oldalon egy listát láthatunk a felhasználó által foglalt időpontokról. A lista, akárcsak az állatoknál, itt is frissíthető. Új időpontot a hozzáadás gombra kattintva tudunk foglalni, ilyenkor megjelenik egy felugró ablak, ahol kiválaszthatjuk az állatot, az állatorvost, a dátumot, valamint tovább lépve a szabad időpontok listájából választhatunk.
-
-![](./src/img8.png) ![](./src/img9.png)
+![Appointment list](./src/img8.png) ![Appointment details](./src/img9.png)
